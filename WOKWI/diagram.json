@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "author": "Dhifet Mohammed Amin",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 189, "left": -93.2, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 144.6, "left": 258.6, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -57.3,
+      "left": 311.4,
+      "attrs": { "temperature": "32.3", "humidity": "39" }
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp1",
+      "top": 197.44,
+      "left": 576.26,
+      "attrs": { "temperature": "23.3", "pressure": "102000" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 89.6,
+      "left": -47.2,
+      "attrs": {}
+    },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": 29.03, "left": 460.87, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -60.8,
+      "left": -52,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "uno:3.3V", "bb1:bp.25", "green", [ "v0" ] ],
+    [ "uno:GND.3", "bb1:bn.25", "black", [ "v47.9", "h-226.4" ] ],
+    [ "uno:5V", "bb1:tp.1", "red", [ "v76.7", "h-553", "v-211.2" ] ],
+    [ "uno:GND.2", "bb1:tn.1", "black", [ "v67.1", "h-552.9", "v-192" ] ],
+    [ "bb1:tn.2", "bb1:3t.a", "green", [ "v0" ] ],
+    [ "bb1:tp.3", "bb1:4t.a", "green", [ "v0" ] ],
+    [ "ldr1:VCC", "bb1:4t.b", "red", [ "h9.6", "v67.2", "h-249.6", "v76.8" ] ],
+    [ "ldr1:GND", "bb1:3t.b", "black", [ "h19.2", "v66.8", "h-268.8" ] ],
+    [ "ldr1:AO", "uno:A0", "green", [ "h124.8", "v287.3", "h220.8" ] ],
+    [ "lcd1:VCC", "bb1:4t.c", "red", [ "h-19.2", "v182.5", "h28.8" ] ],
+    [ "lcd1:GND", "bb1:3t.c", "black", [ "h-28.8", "v211.2", "h19.2" ] ],
+    [ "dht1:GND", "bb1:3t.d", "black", [ "v67.2", "h-192", "v28.8", "h-211.2" ] ],
+    [ "dht1:SDA", "uno:4", "green", [ "v76.8", "h0.1" ] ],
+    [ "bb1:14b.h", "uno:A5", "green", [ "v172.8", "h480" ] ],
+    [ "bb1:13b.i", "uno:A4", "green", [ "v182.4", "h460.8" ] ],
+    [ "sd1:DO", "uno:12", "green", [ "h67.2", "v67.31", "h-211.2" ] ],
+    [ "sd1:DI", "uno:11", "green", [ "h19.2", "v38.31", "h-153.6" ] ],
+    [ "sd1:CS", "uno:10", "green", [ "h38.4", "v9.66", "h-163.2" ] ],
+    [ "sd1:SCK", "uno:13", "green", [ "h28.8", "v-48.01", "h-134.4" ] ],
+    [ "sd1:GND", "bb1:tn.25", "black", [ "h96", "v-47.89", "h-240", "v86.4", "h-211.2" ] ],
+    [ "sd1:VCC", "bb1:tp.25", "red", [ "h105.6", "v-86.26", "h-268.8", "v153.6", "h-9.6" ] ],
+    [ "bb1:11b.f", "bb1:12b.f", "green", [ "v0" ] ],
+    [ "lcd1:SDA", "bb1:13b.f", "green", [ "h-124.8", "v317" ] ],
+    [ "lcd1:SCL", "bb1:14b.f", "green", [ "h-115.2", "v297.9", "h9.6" ] ],
+    [ "dht1:VCC", "bb1:tp.23", "red", [ "v28.8", "h-144" ] ],
+    [ "bmp1:SCL", "bb1:14b.g", "green", [ "h76.8", "v220.99", "h-643.2" ] ],
+    [ "bmp1:SDA", "bb1:13b.h", "green", [ "h57.6", "v211.39", "h-672" ] ],
+    [ "bmp1:GND", "bb1:tn.5", "black", [ "h105.6", "v307.39", "h-787.2" ] ],
+    [ "bmp1:VCC", "bb1:bp.23", "red", [ "h124.8", "v345.6", "h-643.2" ] ],
+    [ "bmp1:3.3V", "bb1:bp.22", "green", [ "h19.2", "v326.59", "h-508.8" ] ]
+  ],
+  "dependencies": {}
+}
